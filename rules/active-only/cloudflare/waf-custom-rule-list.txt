@@ -1,0 +1,12 @@
+(
+  ip.src.asnum in {4167 60808 399358 400243 401551}
+  or ip.src in $anthropic_sources
+  or lower(http.user_agent) contains "claudebot"
+  or lower(http.user_agent) contains "claude-searchbot"
+  or lower(http.user_agent) contains "claude-user"
+  or lower(http.user_agent) contains "claude-agent"
+  or lower(http.user_agent) contains "claude-code"
+  or http.user_agent contains "Claude/"
+  or lower(http.user_agent) contains "claude-web"
+  or lower(http.user_agent) contains "anthropic-ai"
+)

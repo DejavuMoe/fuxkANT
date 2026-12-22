@@ -1,0 +1,6 @@
+(
+  any(cf.bot_management.detection_ids[*] in {33563859 33564301 33564303})
+  or ip.src.asnum in {4167 60808 399358 400243 401551}
+  or ip.src in $anthropic_sources
+  or http.user_agent matches r"(?i)\b(claudebot|claude-(user|searchbot|agent|web|code)|anthropic-ai)\b|\bClaude/[0-9]"
+)

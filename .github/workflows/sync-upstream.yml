@@ -1,0 +1,65 @@
+name: Sync upstream
+
+on:
+  schedule:
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency: sync-upstream
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: master
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+      - run: python scripts/sync_upstream.py --generate
+      - run: python scripts/generate.py --check
+      - run: python scripts/validate.py
+      - run: python -m unittest discover -s tests -v
+      - name: Install native tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends nginx nftables shellcheck
+      - name: Validate both profiles with Nginx, Caddy, nftables, Bash and ShellCheck
+        run: bash tests/native-rule-syntax.sh
+      - name: Ignore verification time and JSON formatting changes
+        id: diff
+        shell: python
+        run: |
+          import json, os, subprocess
+          from pathlib import Path
+
+          path = "data/sources.json"
+          old = json.loads(subprocess.check_output(["git", "show", f"HEAD:{path}"]))
+          new = json.loads(Path(path).read_bytes())
+          for data in (old, new):
+              del data["metadata"]["last_verified_utc"]
+              data["prefixes"].sort(key=lambda item: item["cidr"])
+          generated = subprocess.check_output(["git", "diff", "--name-only", "--", "lists", "rules"])
+          if old != new or generated:
+              with open(os.environ["GITHUB_OUTPUT"], "a") as output:
+                  print("changed=true", file=output)
+      - uses: peter-evans/create-pull-request@v8
+        if: steps.diff.outputs.changed == 'true'
+        with:
+          base: master
+          branch: chore/sync-upstream
+          add-paths: |
+            data/sources.json
+            lists/
+            rules/
+          commit-message: "chore: sync Anthropic network sources and rules"
+          title: "chore: sync Anthropic network sources and rules"
+          body: |
+            Refresh AP-2440 registration, BGP, crawler and SAIL data and regenerate both profiles.
+            Verified generator parity, safety checks, unit tests and native rule syntax before submission.
