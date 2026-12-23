@@ -7,9 +7,10 @@ on:
 
 permissions:
   contents: write
-  pull-requests: write
 
-concurrency: sync-upstream
+concurrency:
+  group: sync-upstream
+  cancel-in-progress: false
 
 jobs:
   sync:
@@ -18,7 +19,6 @@ jobs:
       - uses: actions/checkout@v7
         with:
           ref: master
-          persist-credentials: false
       - uses: actions/setup-python@v7
         with:
           python-version: "3.11"
@@ -32,11 +32,13 @@ jobs:
           sudo apt-get install -y --no-install-recommends nginx nftables shellcheck
       - name: Validate both profiles with Nginx, Caddy, nftables, Bash and ShellCheck
         run: bash tests/native-rule-syntax.sh
-      - name: Ignore verification time and JSON formatting changes
+      - name: Check for meaningful changes
         id: diff
         shell: python
         run: |
-          import json, os, subprocess
+          import json
+          import os
+          import subprocess
           from pathlib import Path
 
           path = "data/sources.json"
@@ -46,20 +48,23 @@ jobs:
               del data["metadata"]["last_verified_utc"]
               data["prefixes"].sort(key=lambda item: item["cidr"])
           generated = subprocess.check_output(["git", "diff", "--name-only", "--", "lists", "rules"])
-          if old != new or generated:
-              with open(os.environ["GITHUB_OUTPUT"], "a") as output:
+          strict_v4 = len(Path("lists/strict/ipv4.txt").read_text(encoding="utf-8").splitlines())
+          strict_v6 = len(Path("lists/strict/ipv6.txt").read_text(encoding="utf-8").splitlines())
+          active_v4 = len(Path("lists/active-only/ipv4.txt").read_text(encoding="utf-8").splitlines())
+          active_v6 = len(Path("lists/active-only/ipv6.txt").read_text(encoding="utf-8").splitlines())
+          summary = f"strict: {strict_v4} IPv4/{strict_v6} IPv6, active-only: {active_v4} IPv4/{active_v6} IPv6"
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+              print(f"summary={summary}", file=output)
+              if old != new or generated:
                   print("changed=true", file=output)
-      - uses: peter-evans/create-pull-request@v8
+      - name: Commit and push verified updates to master
         if: steps.diff.outputs.changed == 'true'
-        with:
-          base: master
-          branch: chore/sync-upstream
-          add-paths: |
-            data/sources.json
-            lists/
-            rules/
-          commit-message: "chore: sync Anthropic network sources and rules"
-          title: "chore: sync Anthropic network sources and rules"
-          body: |
-            Refresh AP-2440 registration, BGP, crawler and SAIL data and regenerate both profiles.
-            Verified generator parity, safety checks, unit tests and native rule syntax before submission.
+        env:
+          SYNC_SUMMARY: ${{ steps.diff.outputs.summary }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/sources.json lists/ rules/
+          git commit -m "chore(sync): update Anthropic rules ($SYNC_SUMMARY)"
+          git pull --rebase origin master
+          git push origin HEAD:master
