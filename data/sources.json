@@ -6,7 +6,7 @@
     "arin_org_id": "AP-2440",
     "arin_org_name": "Anthropic, PBC",
     "arin_handle": "ANTHR5-ARIN",
-    "last_verified_utc": "2026-12-22T00:00:00Z",
+    "last_verified_utc": "2026-12-23T09:22:06Z",
     "snapshots": {
       "bots_json": "2026-12-19T23:26:35Z",
       "sail": "2026-11-14T02:20:00Z"
@@ -125,16 +125,55 @@
       "cidr": "153.61.0.0/16",
       "family": "ipv4",
       "category": "arin_supernet",
-      "profiles": ["strict"],
+      "profiles": [
+        "strict"
+      ],
       "origin_asn": "AS396982 (GCP BYOIP)",
       "source": "arin_rdap",
       "comment": "Anthropic ARIN AP-2440 Supernet"
     },
     {
+      "cidr": "160.79.104.0/21",
+      "family": "ipv4",
+      "category": "arin_supernet",
+      "profiles": [
+        "strict",
+        "active-only"
+      ],
+      "origin_asn": "AS399358 / AS396982 / AS16509",
+      "source": "arin_rdap",
+      "comment": "Anthropic ARIN AP-2440 Service Range"
+    },
+    {
+      "cidr": "216.73.216.0/22",
+      "family": "ipv4",
+      "category": "aws_crawler_cluster",
+      "profiles": [
+        "strict",
+        "active-only"
+      ],
+      "origin_asn": "AS16509 (AWS)",
+      "source": "bots_json",
+      "comment": "Anthropic AWS Crawler Cluster"
+    },
+    {
+      "cidr": "2607:6bc0::/32",
+      "family": "ipv6",
+      "category": "arin_supernet",
+      "profiles": [
+        "strict"
+      ],
+      "origin_asn": "AS399358 / AS14618 (AWS)",
+      "source": "arin_rdap",
+      "comment": "Anthropic ARIN AP-2440 IPv6 Supernet"
+    },
+    {
       "cidr": "153.61.208.0/20",
       "family": "ipv4",
       "category": "arin_active_subnet",
-      "profiles": ["active-only"],
+      "profiles": [
+        "active-only"
+      ],
       "origin_asn": "AS396982 (GCP BYOIP)",
       "source": "anthropic_docs",
       "comment": "Anthropic Outbound Services (Webhooks/MCP/Downloads, includes bots.json & SAIL)"
@@ -143,250 +182,20 @@
       "cidr": "153.61.224.0/22",
       "family": "ipv4",
       "category": "arin_active_subnet",
-      "profiles": ["active-only"],
+      "profiles": [
+        "active-only"
+      ],
       "origin_asn": "AS396982 (GCP BYOIP)",
       "source": "anthropic_docs",
       "comment": "Anthropic Inbound API Range"
     },
     {
-      "cidr": "160.79.104.0/21",
-      "family": "ipv4",
-      "category": "arin_supernet",
-      "profiles": ["strict", "active-only"],
-      "origin_asn": "AS399358 / AS396982 / AS16509",
-      "source": "arin_rdap",
-      "comment": "Anthropic ARIN AP-2440 Service Range"
-    },
-    {
-      "cidr": "209.249.57.0/24",
-      "family": "ipv4",
-      "category": "own_asn_prefix",
-      "profiles": ["strict", "active-only"],
-      "origin_asn": "AS60808 (Anthropic)",
-      "source": "ripestat_bgp",
-      "comment": "Anthropic AS60808 BGP Prefix"
-    },
-    {
-      "cidr": "216.73.216.0/22",
-      "family": "ipv4",
-      "category": "aws_crawler_cluster",
-      "profiles": ["strict", "active-only"],
-      "origin_asn": "AS16509 (AWS)",
-      "source": "bots_json",
-      "comment": "Anthropic AWS Crawler Cluster"
-    },
-    {
-      "cidr": "34.152.124.140/32",
-      "family": "ipv4",
-      "category": "gcp_crawler_bots_json",
-      "profiles": ["strict", "active-only"],
-      "origin_asn": "AS396982 (GCP)",
-      "source": "bots_json",
-      "comment": "Anthropic Crawler bots.json (GCP)"
-    },
-    {
-      "cidr": "34.153.21.190/32",
-      "family": "ipv4",
-      "category": "gcp_crawler_bots_json",
-      "profiles": ["strict", "active-only"],
-      "origin_asn": "AS396982 (GCP)",
-      "source": "bots_json",
-      "comment": "Anthropic Crawler bots.json (GCP)"
-    },
-    {
-      "cidr": "34.162.27.34/32",
-      "family": "ipv4",
-      "category": "gcp_crawler_bots_json",
-      "profiles": ["strict", "active-only"],
-      "origin_asn": "AS396982 (GCP)",
-      "source": "bots_json",
-      "comment": "Anthropic Crawler bots.json (GCP)"
-    },
-    {
-      "cidr": "34.162.86.102/32",
-      "family": "ipv4",
-      "category": "gcp_crawler_bots_json",
-      "profiles": ["strict", "active-only"],
-      "origin_asn": "AS396982 (GCP)",
-      "source": "bots_json",
-      "comment": "Anthropic Crawler bots.json (GCP)"
-    },
-    {
-      "cidr": "34.162.90.102/32",
-      "family": "ipv4",
-      "category": "gcp_crawler_bots_json",
-      "profiles": ["strict", "active-only"],
-      "origin_asn": "AS396982 (GCP)",
-      "source": "bots_json",
-      "comment": "Anthropic Crawler bots.json (GCP)"
-    },
-    {
-      "cidr": "34.162.111.78/32",
-      "family": "ipv4",
-      "category": "gcp_crawler_bots_json",
-      "profiles": ["strict", "active-only"],
-      "origin_asn": "AS396982 (GCP)",
-      "source": "bots_json",
-      "comment": "Anthropic Crawler bots.json (GCP)"
-    },
-    {
-      "cidr": "34.162.153.71/32",
-      "family": "ipv4",
-      "category": "gcp_crawler_bots_json",
-      "profiles": ["strict", "active-only"],
-      "origin_asn": "AS396982 (GCP)",
-      "source": "bots_json",
-      "comment": "Anthropic Crawler bots.json (GCP)"
-    },
-    {
-      "cidr": "34.162.191.81/32",
-      "family": "ipv4",
-      "category": "gcp_crawler_bots_json",
-      "profiles": ["strict", "active-only"],
-      "origin_asn": "AS396982 (GCP)",
-      "source": "bots_json",
-      "comment": "Anthropic Crawler bots.json (GCP)"
-    },
-    {
-      "cidr": "34.162.230.222/32",
-      "family": "ipv4",
-      "category": "gcp_crawler_bots_json",
-      "profiles": ["strict", "active-only"],
-      "origin_asn": "AS396982 (GCP)",
-      "source": "bots_json",
-      "comment": "Anthropic Crawler bots.json (GCP)"
-    },
-    {
-      "cidr": "34.162.244.71/32",
-      "family": "ipv4",
-      "category": "gcp_crawler_bots_json",
-      "profiles": ["strict", "active-only"],
-      "origin_asn": "AS396982 (GCP)",
-      "source": "bots_json",
-      "comment": "Anthropic Crawler bots.json (GCP)"
-    },
-    {
-      "cidr": "34.186.252.4/32",
-      "family": "ipv4",
-      "category": "gcp_crawler_bots_json",
-      "profiles": ["strict", "active-only"],
-      "origin_asn": "AS396982 (GCP)",
-      "source": "bots_json",
-      "comment": "Anthropic Crawler bots.json (GCP)"
-    },
-    {
-      "cidr": "136.79.143.251/32",
-      "family": "ipv4",
-      "category": "gcp_crawler_bots_json",
-      "profiles": ["strict", "active-only"],
-      "origin_asn": "AS396982 (GCP)",
-      "source": "bots_json",
-      "comment": "Anthropic Crawler bots.json (GCP)"
-    },
-    {
-      "cidr": "136.83.20.215/32",
-      "family": "ipv4",
-      "category": "gcp_crawler_bots_json",
-      "profiles": ["strict", "active-only"],
-      "origin_asn": "AS396982 (GCP)",
-      "source": "bots_json",
-      "comment": "Anthropic Crawler bots.json (GCP)"
-    },
-    {
-      "cidr": "34.31.25.14/32",
-      "family": "ipv4",
-      "category": "gcp_sail_browser",
-      "profiles": ["strict", "active-only"],
-      "origin_asn": "AS396982 (GCP)",
-      "source": "sail",
-      "comment": "Anthropic SAIL Claude-Agent (GCP)"
-    },
-    {
-      "cidr": "34.60.73.195/32",
-      "family": "ipv4",
-      "category": "gcp_sail_browser",
-      "profiles": ["strict", "active-only"],
-      "origin_asn": "AS396982 (GCP)",
-      "source": "sail",
-      "comment": "Anthropic SAIL Claude-Agent (GCP)"
-    },
-    {
-      "cidr": "34.66.255.143/32",
-      "family": "ipv4",
-      "category": "gcp_sail_browser",
-      "profiles": ["strict", "active-only"],
-      "origin_asn": "AS396982 (GCP)",
-      "source": "sail",
-      "comment": "Anthropic SAIL Claude-Agent (GCP)"
-    },
-    {
-      "cidr": "34.67.187.248/32",
-      "family": "ipv4",
-      "category": "gcp_sail_browser",
-      "profiles": ["strict", "active-only"],
-      "origin_asn": "AS396982 (GCP)",
-      "source": "sail",
-      "comment": "Anthropic SAIL Claude-Agent (GCP)"
-    },
-    {
-      "cidr": "34.68.65.207/32",
-      "family": "ipv4",
-      "category": "gcp_sail_browser",
-      "profiles": ["strict", "active-only"],
-      "origin_asn": "AS396982 (GCP)",
-      "source": "sail",
-      "comment": "Anthropic SAIL Claude-Agent (GCP)"
-    },
-    {
-      "cidr": "34.70.177.231/32",
-      "family": "ipv4",
-      "category": "gcp_sail_browser",
-      "profiles": ["strict", "active-only"],
-      "origin_asn": "AS396982 (GCP)",
-      "source": "sail",
-      "comment": "Anthropic SAIL Claude-Agent (GCP)"
-    },
-    {
-      "cidr": "34.71.122.171/32",
-      "family": "ipv4",
-      "category": "gcp_sail_browser",
-      "profiles": ["strict", "active-only"],
-      "origin_asn": "AS396982 (GCP)",
-      "source": "sail",
-      "comment": "Anthropic SAIL Claude-Agent (GCP)"
-    },
-    {
-      "cidr": "34.171.207.92/32",
-      "family": "ipv4",
-      "category": "gcp_sail_browser",
-      "profiles": ["strict", "active-only"],
-      "origin_asn": "AS396982 (GCP)",
-      "source": "sail",
-      "comment": "Anthropic SAIL Claude-Agent (GCP)"
-    },
-    {
-      "cidr": "136.71.21.147/32",
-      "family": "ipv4",
-      "category": "gcp_sail_browser",
-      "profiles": ["strict", "active-only"],
-      "origin_asn": "AS396982 (GCP)",
-      "source": "sail",
-      "comment": "Anthropic SAIL Claude-Agent (GCP)"
-    },
-    {
-      "cidr": "2607:6bc0::/32",
-      "family": "ipv6",
-      "category": "arin_supernet",
-      "profiles": ["strict"],
-      "origin_asn": "AS399358 / AS14618 (AWS)",
-      "source": "arin_rdap",
-      "comment": "Anthropic ARIN AP-2440 IPv6 Supernet"
-    },
-    {
       "cidr": "2607:6bc0::/48",
       "family": "ipv6",
       "category": "arin_active_subnet",
-      "profiles": ["active-only"],
+      "profiles": [
+        "active-only"
+      ],
       "origin_asn": "AS399358 (Anthropic)",
       "source": "ripestat_bgp",
       "comment": "Anthropic Active IPv6 Subnet (AS399358)"
@@ -395,7 +204,9 @@
       "cidr": "2607:6bc0:11::/48",
       "family": "ipv6",
       "category": "arin_active_subnet",
-      "profiles": ["active-only"],
+      "profiles": [
+        "active-only"
+      ],
       "origin_asn": "AS399358 (Anthropic)",
       "source": "ripestat_bgp",
       "comment": "Anthropic Active IPv6 Subnet (AS399358)"
@@ -404,10 +215,960 @@
       "cidr": "2607:6bc0:301::/48",
       "family": "ipv6",
       "category": "arin_active_subnet",
-      "profiles": ["active-only"],
+      "profiles": [
+        "active-only"
+      ],
       "origin_asn": "AS14618 (AWS BYOIP)",
       "source": "ripestat_bgp",
       "comment": "Anthropic Active IPv6 Subnet (AWS ANTHROPIC-V6)"
+    },
+    {
+      "cidr": "209.249.57.0/24",
+      "family": "ipv4",
+      "category": "own_asn_prefix",
+      "profiles": [
+        "strict",
+        "active-only"
+      ],
+      "origin_asn": "AS60808 (Anthropic)",
+      "source": "ripestat_bgp",
+      "comment": "Anthropic AS60808 BGP Prefix"
+    },
+    {
+      "cidr": "34.152.124.140/32",
+      "family": "ipv4",
+      "category": "gcp_crawler_bots_json",
+      "profiles": [
+        "strict",
+        "active-only"
+      ],
+      "origin_asn": "AS396982 (GCP)",
+      "source": "bots_json",
+      "comment": "Anthropic Crawler bots.json (GCP)"
+    },
+    {
+      "cidr": "34.153.21.190/32",
+      "family": "ipv4",
+      "category": "gcp_crawler_bots_json",
+      "profiles": [
+        "strict",
+        "active-only"
+      ],
+      "origin_asn": "AS396982 (GCP)",
+      "source": "bots_json",
+      "comment": "Anthropic Crawler bots.json (GCP)"
+    },
+    {
+      "cidr": "34.162.27.34/32",
+      "family": "ipv4",
+      "category": "gcp_crawler_bots_json",
+      "profiles": [
+        "strict",
+        "active-only"
+      ],
+      "origin_asn": "AS396982 (GCP)",
+      "source": "bots_json",
+      "comment": "Anthropic Crawler bots.json (GCP)"
+    },
+    {
+      "cidr": "34.162.86.102/32",
+      "family": "ipv4",
+      "category": "gcp_crawler_bots_json",
+      "profiles": [
+        "strict",
+        "active-only"
+      ],
+      "origin_asn": "AS396982 (GCP)",
+      "source": "bots_json",
+      "comment": "Anthropic Crawler bots.json (GCP)"
+    },
+    {
+      "cidr": "34.162.90.102/32",
+      "family": "ipv4",
+      "category": "gcp_crawler_bots_json",
+      "profiles": [
+        "strict",
+        "active-only"
+      ],
+      "origin_asn": "AS396982 (GCP)",
+      "source": "bots_json",
+      "comment": "Anthropic Crawler bots.json (GCP)"
+    },
+    {
+      "cidr": "34.162.111.78/32",
+      "family": "ipv4",
+      "category": "gcp_crawler_bots_json",
+      "profiles": [
+        "strict",
+        "active-only"
+      ],
+      "origin_asn": "AS396982 (GCP)",
+      "source": "bots_json",
+      "comment": "Anthropic Crawler bots.json (GCP)"
+    },
+    {
+      "cidr": "34.162.153.71/32",
+      "family": "ipv4",
+      "category": "gcp_crawler_bots_json",
+      "profiles": [
+        "strict",
+        "active-only"
+      ],
+      "origin_asn": "AS396982 (GCP)",
+      "source": "bots_json",
+      "comment": "Anthropic Crawler bots.json (GCP)"
+    },
+    {
+      "cidr": "34.162.191.81/32",
+      "family": "ipv4",
+      "category": "gcp_crawler_bots_json",
+      "profiles": [
+        "strict",
+        "active-only"
+      ],
+      "origin_asn": "AS396982 (GCP)",
+      "source": "bots_json",
+      "comment": "Anthropic Crawler bots.json (GCP)"
+    },
+    {
+      "cidr": "34.162.230.222/32",
+      "family": "ipv4",
+      "category": "gcp_crawler_bots_json",
+      "profiles": [
+        "strict",
+        "active-only"
+      ],
+      "origin_asn": "AS396982 (GCP)",
+      "source": "bots_json",
+      "comment": "Anthropic Crawler bots.json (GCP)"
+    },
+    {
+      "cidr": "34.162.244.71/32",
+      "family": "ipv4",
+      "category": "gcp_crawler_bots_json",
+      "profiles": [
+        "strict",
+        "active-only"
+      ],
+      "origin_asn": "AS396982 (GCP)",
+      "source": "bots_json",
+      "comment": "Anthropic Crawler bots.json (GCP)"
+    },
+    {
+      "cidr": "34.186.252.4/32",
+      "family": "ipv4",
+      "category": "gcp_crawler_bots_json",
+      "profiles": [
+        "strict",
+        "active-only"
+      ],
+      "origin_asn": "AS396982 (GCP)",
+      "source": "bots_json",
+      "comment": "Anthropic Crawler bots.json (GCP)"
+    },
+    {
+      "cidr": "136.79.143.251/32",
+      "family": "ipv4",
+      "category": "gcp_crawler_bots_json",
+      "profiles": [
+        "strict",
+        "active-only"
+      ],
+      "origin_asn": "AS396982 (GCP)",
+      "source": "bots_json",
+      "comment": "Anthropic Crawler bots.json (GCP)"
+    },
+    {
+      "cidr": "136.83.20.215/32",
+      "family": "ipv4",
+      "category": "gcp_crawler_bots_json",
+      "profiles": [
+        "strict",
+        "active-only"
+      ],
+      "origin_asn": "AS396982 (GCP)",
+      "source": "bots_json",
+      "comment": "Anthropic Crawler bots.json (GCP)"
+    },
+    {
+      "cidr": "34.27.226.157/32",
+      "family": "ipv4",
+      "category": "gcp_sail_browser",
+      "profiles": [
+        "strict",
+        "active-only"
+      ],
+      "origin_asn": "AS396982 (GCP)",
+      "source": "sail",
+      "comment": "Anthropic SAIL Claude-Agent (GCP)"
+    },
+    {
+      "cidr": "34.28.61.235/32",
+      "family": "ipv4",
+      "category": "gcp_sail_browser",
+      "profiles": [
+        "strict",
+        "active-only"
+      ],
+      "origin_asn": "AS396982 (GCP)",
+      "source": "sail",
+      "comment": "Anthropic SAIL Claude-Agent (GCP)"
+    },
+    {
+      "cidr": "34.29.102.120/32",
+      "family": "ipv4",
+      "category": "gcp_sail_browser",
+      "profiles": [
+        "strict",
+        "active-only"
+      ],
+      "origin_asn": "AS396982 (GCP)",
+      "source": "sail",
+      "comment": "Anthropic SAIL Claude-Agent (GCP)"
+    },
+    {
+      "cidr": "34.29.203.212/32",
+      "family": "ipv4",
+      "category": "gcp_sail_browser",
+      "profiles": [
+        "strict",
+        "active-only"
+      ],
+      "origin_asn": "AS396982 (GCP)",
+      "source": "sail",
+      "comment": "Anthropic SAIL Claude-Agent (GCP)"
+    },
+    {
+      "cidr": "34.31.25.14/32",
+      "family": "ipv4",
+      "category": "gcp_sail_browser",
+      "profiles": [
+        "strict",
+        "active-only"
+      ],
+      "origin_asn": "AS396982 (GCP)",
+      "source": "sail",
+      "comment": "Anthropic SAIL Claude-Agent (GCP)"
+    },
+    {
+      "cidr": "34.31.137.78/32",
+      "family": "ipv4",
+      "category": "gcp_sail_browser",
+      "profiles": [
+        "strict",
+        "active-only"
+      ],
+      "origin_asn": "AS396982 (GCP)",
+      "source": "sail",
+      "comment": "Anthropic SAIL Claude-Agent (GCP)"
+    },
+    {
+      "cidr": "34.42.69.222/32",
+      "family": "ipv4",
+      "category": "gcp_sail_browser",
+      "profiles": [
+        "strict",
+        "active-only"
+      ],
+      "origin_asn": "AS396982 (GCP)",
+      "source": "sail",
+      "comment": "Anthropic SAIL Claude-Agent (GCP)"
+    },
+    {
+      "cidr": "34.44.223.19/32",
+      "family": "ipv4",
+      "category": "gcp_sail_browser",
+      "profiles": [
+        "strict",
+        "active-only"
+      ],
+      "origin_asn": "AS396982 (GCP)",
+      "source": "sail",
+      "comment": "Anthropic SAIL Claude-Agent (GCP)"
+    },
+    {
+      "cidr": "34.46.30.34/32",
+      "family": "ipv4",
+      "category": "gcp_sail_browser",
+      "profiles": [
+        "strict",
+        "active-only"
+      ],
+      "origin_asn": "AS396982 (GCP)",
+      "source": "sail",
+      "comment": "Anthropic SAIL Claude-Agent (GCP)"
+    },
+    {
+      "cidr": "34.55.36.247/32",
+      "family": "ipv4",
+      "category": "gcp_sail_browser",
+      "profiles": [
+        "strict",
+        "active-only"
+      ],
+      "origin_asn": "AS396982 (GCP)",
+      "source": "sail",
+      "comment": "Anthropic SAIL Claude-Agent (GCP)"
+    },
+    {
+      "cidr": "34.57.207.183/32",
+      "family": "ipv4",
+      "category": "gcp_sail_browser",
+      "profiles": [
+        "strict",
+        "active-only"
+      ],
+      "origin_asn": "AS396982 (GCP)",
+      "source": "sail",
+      "comment": "Anthropic SAIL Claude-Agent (GCP)"
+    },
+    {
+      "cidr": "34.58.66.81/32",
+      "family": "ipv4",
+      "category": "gcp_sail_browser",
+      "profiles": [
+        "strict",
+        "active-only"
+      ],
+      "origin_asn": "AS396982 (GCP)",
+      "source": "sail",
+      "comment": "Anthropic SAIL Claude-Agent (GCP)"
+    },
+    {
+      "cidr": "34.59.145.199/32",
+      "family": "ipv4",
+      "category": "gcp_sail_browser",
+      "profiles": [
+        "strict",
+        "active-only"
+      ],
+      "origin_asn": "AS396982 (GCP)",
+      "source": "sail",
+      "comment": "Anthropic SAIL Claude-Agent (GCP)"
+    },
+    {
+      "cidr": "34.59.182.128/32",
+      "family": "ipv4",
+      "category": "gcp_sail_browser",
+      "profiles": [
+        "strict",
+        "active-only"
+      ],
+      "origin_asn": "AS396982 (GCP)",
+      "source": "sail",
+      "comment": "Anthropic SAIL Claude-Agent (GCP)"
+    },
+    {
+      "cidr": "34.60.73.195/32",
+      "family": "ipv4",
+      "category": "gcp_sail_browser",
+      "profiles": [
+        "strict",
+        "active-only"
+      ],
+      "origin_asn": "AS396982 (GCP)",
+      "source": "sail",
+      "comment": "Anthropic SAIL Claude-Agent (GCP)"
+    },
+    {
+      "cidr": "34.61.163.125/32",
+      "family": "ipv4",
+      "category": "gcp_sail_browser",
+      "profiles": [
+        "strict",
+        "active-only"
+      ],
+      "origin_asn": "AS396982 (GCP)",
+      "source": "sail",
+      "comment": "Anthropic SAIL Claude-Agent (GCP)"
+    },
+    {
+      "cidr": "34.61.190.66/32",
+      "family": "ipv4",
+      "category": "gcp_sail_browser",
+      "profiles": [
+        "strict",
+        "active-only"
+      ],
+      "origin_asn": "AS396982 (GCP)",
+      "source": "sail",
+      "comment": "Anthropic SAIL Claude-Agent (GCP)"
+    },
+    {
+      "cidr": "34.63.68.49/32",
+      "family": "ipv4",
+      "category": "gcp_sail_browser",
+      "profiles": [
+        "strict",
+        "active-only"
+      ],
+      "origin_asn": "AS396982 (GCP)",
+      "source": "sail",
+      "comment": "Anthropic SAIL Claude-Agent (GCP)"
+    },
+    {
+      "cidr": "34.66.140.38/32",
+      "family": "ipv4",
+      "category": "gcp_sail_browser",
+      "profiles": [
+        "strict",
+        "active-only"
+      ],
+      "origin_asn": "AS396982 (GCP)",
+      "source": "sail",
+      "comment": "Anthropic SAIL Claude-Agent (GCP)"
+    },
+    {
+      "cidr": "34.66.255.143/32",
+      "family": "ipv4",
+      "category": "gcp_sail_browser",
+      "profiles": [
+        "strict",
+        "active-only"
+      ],
+      "origin_asn": "AS396982 (GCP)",
+      "source": "sail",
+      "comment": "Anthropic SAIL Claude-Agent (GCP)"
+    },
+    {
+      "cidr": "34.67.187.248/32",
+      "family": "ipv4",
+      "category": "gcp_sail_browser",
+      "profiles": [
+        "strict",
+        "active-only"
+      ],
+      "origin_asn": "AS396982 (GCP)",
+      "source": "sail",
+      "comment": "Anthropic SAIL Claude-Agent (GCP)"
+    },
+    {
+      "cidr": "34.68.65.207/32",
+      "family": "ipv4",
+      "category": "gcp_sail_browser",
+      "profiles": [
+        "strict",
+        "active-only"
+      ],
+      "origin_asn": "AS396982 (GCP)",
+      "source": "sail",
+      "comment": "Anthropic SAIL Claude-Agent (GCP)"
+    },
+    {
+      "cidr": "34.68.82.238/32",
+      "family": "ipv4",
+      "category": "gcp_sail_browser",
+      "profiles": [
+        "strict",
+        "active-only"
+      ],
+      "origin_asn": "AS396982 (GCP)",
+      "source": "sail",
+      "comment": "Anthropic SAIL Claude-Agent (GCP)"
+    },
+    {
+      "cidr": "34.68.107.159/32",
+      "family": "ipv4",
+      "category": "gcp_sail_browser",
+      "profiles": [
+        "strict",
+        "active-only"
+      ],
+      "origin_asn": "AS396982 (GCP)",
+      "source": "sail",
+      "comment": "Anthropic SAIL Claude-Agent (GCP)"
+    },
+    {
+      "cidr": "34.69.31.131/32",
+      "family": "ipv4",
+      "category": "gcp_sail_browser",
+      "profiles": [
+        "strict",
+        "active-only"
+      ],
+      "origin_asn": "AS396982 (GCP)",
+      "source": "sail",
+      "comment": "Anthropic SAIL Claude-Agent (GCP)"
+    },
+    {
+      "cidr": "34.70.177.231/32",
+      "family": "ipv4",
+      "category": "gcp_sail_browser",
+      "profiles": [
+        "strict",
+        "active-only"
+      ],
+      "origin_asn": "AS396982 (GCP)",
+      "source": "sail",
+      "comment": "Anthropic SAIL Claude-Agent (GCP)"
+    },
+    {
+      "cidr": "34.70.237.116/32",
+      "family": "ipv4",
+      "category": "gcp_sail_browser",
+      "profiles": [
+        "strict",
+        "active-only"
+      ],
+      "origin_asn": "AS396982 (GCP)",
+      "source": "sail",
+      "comment": "Anthropic SAIL Claude-Agent (GCP)"
+    },
+    {
+      "cidr": "34.71.48.211/32",
+      "family": "ipv4",
+      "category": "gcp_sail_browser",
+      "profiles": [
+        "strict",
+        "active-only"
+      ],
+      "origin_asn": "AS396982 (GCP)",
+      "source": "sail",
+      "comment": "Anthropic SAIL Claude-Agent (GCP)"
+    },
+    {
+      "cidr": "34.71.122.171/32",
+      "family": "ipv4",
+      "category": "gcp_sail_browser",
+      "profiles": [
+        "strict",
+        "active-only"
+      ],
+      "origin_asn": "AS396982 (GCP)",
+      "source": "sail",
+      "comment": "Anthropic SAIL Claude-Agent (GCP)"
+    },
+    {
+      "cidr": "34.71.184.131/32",
+      "family": "ipv4",
+      "category": "gcp_sail_browser",
+      "profiles": [
+        "strict",
+        "active-only"
+      ],
+      "origin_asn": "AS396982 (GCP)",
+      "source": "sail",
+      "comment": "Anthropic SAIL Claude-Agent (GCP)"
+    },
+    {
+      "cidr": "34.72.159.41/32",
+      "family": "ipv4",
+      "category": "gcp_sail_browser",
+      "profiles": [
+        "strict",
+        "active-only"
+      ],
+      "origin_asn": "AS396982 (GCP)",
+      "source": "sail",
+      "comment": "Anthropic SAIL Claude-Agent (GCP)"
+    },
+    {
+      "cidr": "34.72.182.152/32",
+      "family": "ipv4",
+      "category": "gcp_sail_browser",
+      "profiles": [
+        "strict",
+        "active-only"
+      ],
+      "origin_asn": "AS396982 (GCP)",
+      "source": "sail",
+      "comment": "Anthropic SAIL Claude-Agent (GCP)"
+    },
+    {
+      "cidr": "34.121.187.210/32",
+      "family": "ipv4",
+      "category": "gcp_sail_browser",
+      "profiles": [
+        "strict",
+        "active-only"
+      ],
+      "origin_asn": "AS396982 (GCP)",
+      "source": "sail",
+      "comment": "Anthropic SAIL Claude-Agent (GCP)"
+    },
+    {
+      "cidr": "34.122.81.133/32",
+      "family": "ipv4",
+      "category": "gcp_sail_browser",
+      "profiles": [
+        "strict",
+        "active-only"
+      ],
+      "origin_asn": "AS396982 (GCP)",
+      "source": "sail",
+      "comment": "Anthropic SAIL Claude-Agent (GCP)"
+    },
+    {
+      "cidr": "34.123.121.245/32",
+      "family": "ipv4",
+      "category": "gcp_sail_browser",
+      "profiles": [
+        "strict",
+        "active-only"
+      ],
+      "origin_asn": "AS396982 (GCP)",
+      "source": "sail",
+      "comment": "Anthropic SAIL Claude-Agent (GCP)"
+    },
+    {
+      "cidr": "34.123.136.126/32",
+      "family": "ipv4",
+      "category": "gcp_sail_browser",
+      "profiles": [
+        "strict",
+        "active-only"
+      ],
+      "origin_asn": "AS396982 (GCP)",
+      "source": "sail",
+      "comment": "Anthropic SAIL Claude-Agent (GCP)"
+    },
+    {
+      "cidr": "34.123.155.247/32",
+      "family": "ipv4",
+      "category": "gcp_sail_browser",
+      "profiles": [
+        "strict",
+        "active-only"
+      ],
+      "origin_asn": "AS396982 (GCP)",
+      "source": "sail",
+      "comment": "Anthropic SAIL Claude-Agent (GCP)"
+    },
+    {
+      "cidr": "34.132.87.226/32",
+      "family": "ipv4",
+      "category": "gcp_sail_browser",
+      "profiles": [
+        "strict",
+        "active-only"
+      ],
+      "origin_asn": "AS396982 (GCP)",
+      "source": "sail",
+      "comment": "Anthropic SAIL Claude-Agent (GCP)"
+    },
+    {
+      "cidr": "34.135.170.31/32",
+      "family": "ipv4",
+      "category": "gcp_sail_browser",
+      "profiles": [
+        "strict",
+        "active-only"
+      ],
+      "origin_asn": "AS396982 (GCP)",
+      "source": "sail",
+      "comment": "Anthropic SAIL Claude-Agent (GCP)"
+    },
+    {
+      "cidr": "34.171.207.92/32",
+      "family": "ipv4",
+      "category": "gcp_sail_browser",
+      "profiles": [
+        "strict",
+        "active-only"
+      ],
+      "origin_asn": "AS396982 (GCP)",
+      "source": "sail",
+      "comment": "Anthropic SAIL Claude-Agent (GCP)"
+    },
+    {
+      "cidr": "34.173.160.231/32",
+      "family": "ipv4",
+      "category": "gcp_sail_browser",
+      "profiles": [
+        "strict",
+        "active-only"
+      ],
+      "origin_asn": "AS396982 (GCP)",
+      "source": "sail",
+      "comment": "Anthropic SAIL Claude-Agent (GCP)"
+    },
+    {
+      "cidr": "35.192.5.137/32",
+      "family": "ipv4",
+      "category": "gcp_sail_browser",
+      "profiles": [
+        "strict",
+        "active-only"
+      ],
+      "origin_asn": "AS396982 (GCP)",
+      "source": "sail",
+      "comment": "Anthropic SAIL Claude-Agent (GCP)"
+    },
+    {
+      "cidr": "35.192.250.119/32",
+      "family": "ipv4",
+      "category": "gcp_sail_browser",
+      "profiles": [
+        "strict",
+        "active-only"
+      ],
+      "origin_asn": "AS396982 (GCP)",
+      "source": "sail",
+      "comment": "Anthropic SAIL Claude-Agent (GCP)"
+    },
+    {
+      "cidr": "35.193.153.136/32",
+      "family": "ipv4",
+      "category": "gcp_sail_browser",
+      "profiles": [
+        "strict",
+        "active-only"
+      ],
+      "origin_asn": "AS396982 (GCP)",
+      "source": "sail",
+      "comment": "Anthropic SAIL Claude-Agent (GCP)"
+    },
+    {
+      "cidr": "35.202.185.39/32",
+      "family": "ipv4",
+      "category": "gcp_sail_browser",
+      "profiles": [
+        "strict",
+        "active-only"
+      ],
+      "origin_asn": "AS396982 (GCP)",
+      "source": "sail",
+      "comment": "Anthropic SAIL Claude-Agent (GCP)"
+    },
+    {
+      "cidr": "35.223.1.109/32",
+      "family": "ipv4",
+      "category": "gcp_sail_browser",
+      "profiles": [
+        "strict",
+        "active-only"
+      ],
+      "origin_asn": "AS396982 (GCP)",
+      "source": "sail",
+      "comment": "Anthropic SAIL Claude-Agent (GCP)"
+    },
+    {
+      "cidr": "35.224.193.113/32",
+      "family": "ipv4",
+      "category": "gcp_sail_browser",
+      "profiles": [
+        "strict",
+        "active-only"
+      ],
+      "origin_asn": "AS396982 (GCP)",
+      "source": "sail",
+      "comment": "Anthropic SAIL Claude-Agent (GCP)"
+    },
+    {
+      "cidr": "35.225.109.0/32",
+      "family": "ipv4",
+      "category": "gcp_sail_browser",
+      "profiles": [
+        "strict",
+        "active-only"
+      ],
+      "origin_asn": "AS396982 (GCP)",
+      "source": "sail",
+      "comment": "Anthropic SAIL Claude-Agent (GCP)"
+    },
+    {
+      "cidr": "35.238.4.124/32",
+      "family": "ipv4",
+      "category": "gcp_sail_browser",
+      "profiles": [
+        "strict",
+        "active-only"
+      ],
+      "origin_asn": "AS396982 (GCP)",
+      "source": "sail",
+      "comment": "Anthropic SAIL Claude-Agent (GCP)"
+    },
+    {
+      "cidr": "35.238.18.75/32",
+      "family": "ipv4",
+      "category": "gcp_sail_browser",
+      "profiles": [
+        "strict",
+        "active-only"
+      ],
+      "origin_asn": "AS396982 (GCP)",
+      "source": "sail",
+      "comment": "Anthropic SAIL Claude-Agent (GCP)"
+    },
+    {
+      "cidr": "35.238.220.6/32",
+      "family": "ipv4",
+      "category": "gcp_sail_browser",
+      "profiles": [
+        "strict",
+        "active-only"
+      ],
+      "origin_asn": "AS396982 (GCP)",
+      "source": "sail",
+      "comment": "Anthropic SAIL Claude-Agent (GCP)"
+    },
+    {
+      "cidr": "35.253.47.110/32",
+      "family": "ipv4",
+      "category": "gcp_sail_browser",
+      "profiles": [
+        "strict",
+        "active-only"
+      ],
+      "origin_asn": "AS396982 (GCP)",
+      "source": "sail",
+      "comment": "Anthropic SAIL Claude-Agent (GCP)"
+    },
+    {
+      "cidr": "104.155.151.33/32",
+      "family": "ipv4",
+      "category": "gcp_sail_browser",
+      "profiles": [
+        "strict",
+        "active-only"
+      ],
+      "origin_asn": "AS396982 (GCP)",
+      "source": "sail",
+      "comment": "Anthropic SAIL Claude-Agent (GCP)"
+    },
+    {
+      "cidr": "104.197.132.70/32",
+      "family": "ipv4",
+      "category": "gcp_sail_browser",
+      "profiles": [
+        "strict",
+        "active-only"
+      ],
+      "origin_asn": "AS396982 (GCP)",
+      "source": "sail",
+      "comment": "Anthropic SAIL Claude-Agent (GCP)"
+    },
+    {
+      "cidr": "104.197.251.118/32",
+      "family": "ipv4",
+      "category": "gcp_sail_browser",
+      "profiles": [
+        "strict",
+        "active-only"
+      ],
+      "origin_asn": "AS396982 (GCP)",
+      "source": "sail",
+      "comment": "Anthropic SAIL Claude-Agent (GCP)"
+    },
+    {
+      "cidr": "136.71.21.147/32",
+      "family": "ipv4",
+      "category": "gcp_sail_browser",
+      "profiles": [
+        "strict",
+        "active-only"
+      ],
+      "origin_asn": "AS396982 (GCP)",
+      "source": "sail",
+      "comment": "Anthropic SAIL Claude-Agent (GCP)"
+    },
+    {
+      "cidr": "136.111.126.195/32",
+      "family": "ipv4",
+      "category": "gcp_sail_browser",
+      "profiles": [
+        "strict",
+        "active-only"
+      ],
+      "origin_asn": "AS396982 (GCP)",
+      "source": "sail",
+      "comment": "Anthropic SAIL Claude-Agent (GCP)"
+    },
+    {
+      "cidr": "136.112.51.247/32",
+      "family": "ipv4",
+      "category": "gcp_sail_browser",
+      "profiles": [
+        "strict",
+        "active-only"
+      ],
+      "origin_asn": "AS396982 (GCP)",
+      "source": "sail",
+      "comment": "Anthropic SAIL Claude-Agent (GCP)"
+    },
+    {
+      "cidr": "136.112.162.37/32",
+      "family": "ipv4",
+      "category": "gcp_sail_browser",
+      "profiles": [
+        "strict",
+        "active-only"
+      ],
+      "origin_asn": "AS396982 (GCP)",
+      "source": "sail",
+      "comment": "Anthropic SAIL Claude-Agent (GCP)"
+    },
+    {
+      "cidr": "136.112.250.199/32",
+      "family": "ipv4",
+      "category": "gcp_sail_browser",
+      "profiles": [
+        "strict",
+        "active-only"
+      ],
+      "origin_asn": "AS396982 (GCP)",
+      "source": "sail",
+      "comment": "Anthropic SAIL Claude-Agent (GCP)"
+    },
+    {
+      "cidr": "136.113.65.222/32",
+      "family": "ipv4",
+      "category": "gcp_sail_browser",
+      "profiles": [
+        "strict",
+        "active-only"
+      ],
+      "origin_asn": "AS396982 (GCP)",
+      "source": "sail",
+      "comment": "Anthropic SAIL Claude-Agent (GCP)"
+    },
+    {
+      "cidr": "136.113.104.86/32",
+      "family": "ipv4",
+      "category": "gcp_sail_browser",
+      "profiles": [
+        "strict",
+        "active-only"
+      ],
+      "origin_asn": "AS396982 (GCP)",
+      "source": "sail",
+      "comment": "Anthropic SAIL Claude-Agent (GCP)"
+    },
+    {
+      "cidr": "136.114.50.187/32",
+      "family": "ipv4",
+      "category": "gcp_sail_browser",
+      "profiles": [
+        "strict",
+        "active-only"
+      ],
+      "origin_asn": "AS396982 (GCP)",
+      "source": "sail",
+      "comment": "Anthropic SAIL Claude-Agent (GCP)"
+    },
+    {
+      "cidr": "136.114.243.224/32",
+      "family": "ipv4",
+      "category": "gcp_sail_browser",
+      "profiles": [
+        "strict",
+        "active-only"
+      ],
+      "origin_asn": "AS396982 (GCP)",
+      "source": "sail",
+      "comment": "Anthropic SAIL Claude-Agent (GCP)"
+    },
+    {
+      "cidr": "136.115.198.245/32",
+      "family": "ipv4",
+      "category": "gcp_sail_browser",
+      "profiles": [
+        "strict",
+        "active-only"
+      ],
+      "origin_asn": "AS396982 (GCP)",
+      "source": "sail",
+      "comment": "Anthropic SAIL Claude-Agent (GCP)"
     }
   ],
   "user_agents": [
